@@ -7583,9 +7583,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.</pre></details>
       existing.remove();
     }
     var card = buildCard();
-    var credit = scroll.querySelector(".credit");
-    if (credit && credit.parentNode === scroll) scroll.insertBefore(card, credit);
-    else scroll.appendChild(card);
+    /* first thing under the verse, above the difficulty filters */
+    scroll.insertBefore(card, scroll.firstChild);
   }
 
   /* ---------- one-time notice ---------- */
