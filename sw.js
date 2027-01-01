@@ -1,7 +1,7 @@
 /* Dental Anatomy — service worker.
    Bump VERSION on every deploy: a new version installs, takes over and the
    page reloads itself once, so an installed app never sticks on old HTML. */
-var VERSION = "v1";
+var VERSION = "v2";
 var CACHE = "dental-anatomy-" + VERSION;
 var SHELL = [
   "./",
