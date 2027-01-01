@@ -1,7 +1,7 @@
 /* Dental Anatomy — service worker.
    Bump VERSION on every deploy: a new version installs, takes over and the
    page reloads itself once, so an installed app never sticks on old HTML. */
-var VERSION = "v2";
+var VERSION = "v3";
 var CACHE = "dental-anatomy-" + VERSION;
 var SHELL = [
   "./",
@@ -48,7 +48,10 @@ self.addEventListener("fetch", function(event){
     /* network first: a new deploy always wins when there is a network */
     event.respondWith((async function(){
       try {
-        var fresh = await fetch(req, { cache: "no-store" });
+        var sep = req.url.indexOf("?") === -1 ? "?" : "&";
+        var fresh = await fetch(req.url + sep + "_sw=" + Date.now(), {
+          cache: "no-store", credentials: "same-origin", redirect: "follow"
+        });
         if (fresh && fresh.ok) {
           var cache = await caches.open(CACHE);
           cache.put(req, fresh.clone()).catch(function(){});
