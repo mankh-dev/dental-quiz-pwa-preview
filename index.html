@@ -7502,6 +7502,9 @@ OTHER DEALINGS IN THE FONT SOFTWARE.</pre></details>
   window.addEventListener("beforeinstallprompt", function(e){
     e.preventDefault();
     deferred = e;
+    /* Chrome only offers install when the app is NOT installed, so a stale
+       "installed" flag from a removed app must not keep the card hidden. */
+    try { localStorage.removeItem(INSTALLED_KEY); } catch(err) {}
     renderCard();
   });
   window.addEventListener("appinstalled", function(){
